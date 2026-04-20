@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>Contact</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <p style="color: lightgreen;">{{ messages[0] }}</p>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <input name="name" placeholder="Name" required>
+        <input name="email" placeholder="Email" required>
+        <textarea name="message" placeholder="Message" required></textarea>
+        <button>Send</button>
+    </form>
+</div>
+
+{% endblock %}

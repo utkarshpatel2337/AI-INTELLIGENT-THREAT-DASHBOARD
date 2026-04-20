@@ -1,0 +1,219 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+
+    background: 
+    linear-gradient(rgba(5,9,20,0.92), rgba(5,9,20,0.92)),
+    url("https://www.shutterstock.com/image-illustration/ai-artificial-intelligence-strengthens-cybersecurity-600nw-2649849987.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes bgZoom {
+    0% { background-size: 100%; }
+    50% { background-size: 110%; }
+    100% { background-size: 100%; }
+}
+
+body {
+    animation: bgZoom 25s ease-in-out infinite;
+}
+
+/* CYBER GRID */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(56,189,248,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 10s linear infinite;
+    z-index: -3;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(60px,60px); }
+}
+
+/* GLOW ORBS */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(56,189,248,0.15), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(14,165,233,0.12), transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(99,102,241,0.08), transparent 50%);
+    animation: floatOrbs 8s ease-in-out infinite;
+    z-index: -2;
+}
+
+@keyframes floatOrbs {
+    0% { transform: scale(1) translateY(0px); }
+    50% { transform: scale(1.1) translateY(-20px); }
+    100% { transform: scale(1) translateY(0px); }
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(56,189,248,0.2);
+    box-shadow: 0 0 25px rgba(56,189,248,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* TITLE */
+header h2 {
+    font-size: 35px;
+    color: #38bdf8;
+    text-shadow: 0 0 10px #38bdf8, 0 0 25px #0ea5e9;
+    animation: pulseText 2s infinite;
+}
+
+@keyframes pulseText {
+    0% { text-shadow: 0 0 5px #38bdf8; }
+    50% { text-shadow: 0 0 20px #0ea5e9, 0 0 40px #38bdf8; }
+    100% { text-shadow: 0 0 5px #38bdf8; }
+}
+
+/* CARDS */
+.card {
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 80px;
+}
+
+/* INPUT */
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(56,189,248,0.2);
+    background: rgba(0,0,0,0.4);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px #38bdf8;
+    transform: scale(1.02);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9, #6366f1);
+    background-size: 200% 200%;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    animation: btnFlow 4s infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes btnFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* BUTTON HOVER */
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #38bdf8;
+}
+
+/* HISTORY BUTTON */
+#historyBtn {
+    width: auto;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+#historyBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #38bdf8;
+}
+
+/* ✅ LIVE FEED BUTTON */
+#liveFeedBtn {
+    width: auto;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+#liveFeedBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #4ade80;
+}
+
+/* HISTORY SECTION */
+#historySection {
+    margin-top: 20px;
+    color: white;
+}
+
+/* LIVE FEED LIST */
+#liveFeedList li {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+#liveFeedSection img {
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+#liveFeedList li {
+    margin-bottom: 10px;
+    font-size: 16px;
+}

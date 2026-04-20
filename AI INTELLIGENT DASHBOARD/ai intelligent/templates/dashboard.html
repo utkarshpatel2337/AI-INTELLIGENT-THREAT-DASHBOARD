@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Threat Dashboard</title>
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header style="display:flex; justify-content:space-between; align-items:center;">
+
+        <h2>SecureNet AI</h2>
+
+        <div>
+            <!-- ✅ HISTORY BUTTON -->
+            <button id="historyBtn" style="margin-right:10px;">📜 History</button>
+
+            <!-- ✅ NEW LIVE FEED BUTTON -->
+            <button id="liveFeedBtn" style="margin-right:10px;">🌐 Live Feed</button>
+
+            <!-- LOGOUT -->
+            <a style="font-size: 20px;color: white;text-decoration-line: none;font-weight: bold;" href="/logout">
+                Logout
+            </a>
+        </div>
+
+    </header>
+
+    <div class="container">
+
+        <!-- SCAN FORM -->
+        <div class="card">
+            <h3>Scan Input</h3>
+
+            <form id="scanForm">
+                <input type="text" id="inputData" placeholder="Enter URL / IP / Text">
+                <button type="submit">Scan</button>
+            </form>
+
+            <p id="resultText"></p>
+        </div>
+
+        <!-- GRAPH -->
+        <div class="card">
+            <h3>Threat Graph</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="card" id="historySection" style="display:none;">
+            <h3>Recent Scans</h3>
+
+            {% for scan in scans %}
+                <p>
+                    <b>{{ scan.input_data }}</b> →
+                    {{ scan.result }} ({{ scan.confidence }}%)
+                </p>
+            {% endfor %}
+        </div>
+
+
+        <!-- ✅ LIVE FEED SECTION -->
+        <div class="card" id="liveFeedSection" style="display:none;">
+
+         <h3>🌐 Live Threat Feed</h3>
+
+    <!-- FLEX CONTAINER -->
+    <div style="display:flex; gap:20px; align-items:flex-start;">
+
+        <!-- LEFT SIDE: LIST -->
+        <ul id="liveFeedList" style="flex:1;"></ul>
+
+        <!-- RIGHT SIDE: IMAGE -->
+        <div style="flex:1; text-align:center;">
+            <img src="/static/image/live_feed.jpeg"
+             alt="Live Threat Feed"
+             style="width:100%; max-width:400px; border-radius:10px;">
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+    <!-- JS -->
+    <script>
+        const ctx = document.getElementById("barChart").getContext("2d");
+
+        // GRAPH
+        window.threatChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: ["Low", "Medium", "High"],
+                datasets: [{
+                    label: "Threat Level",
+                    data: [0, 0, 0],
+                    backgroundColor: ["green", "orange", "red"]
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // UPDATE GRAPH
+        function updateGraph(level) {
+            let data = [0, 0, 0];
+
+            if (level === "Low") data = [1, 0, 0];
+            if (level === "Medium") data = [0, 1, 0];
+            if (level === "High") data = [0, 0, 1];
+
+            window.threatChart.data.datasets[0].data = data;
+            window.threatChart.update();
+        }
+
+        // FORM SUBMIT
+        document.getElementById("scanForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let input = document.getElementById("inputData").value;
+
+            fetch("/scan", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ data: input })
+            })
+            .then(res => res.json())
+            .then(data => {
+
+                document.getElementById("resultText").innerText =
+                    "Result: " + data.level + " (" + data.confidence + "%)";
+
+                updateGraph(data.level);
+            });
+        });
+
+        // HISTORY BUTTON
+        document.getElementById("historyBtn").addEventListener("click", function () {
+            let section = document.getElementById("historySection");
+
+            if (section.style.display === "none") {
+                section.style.display = "block";
+            } else {
+                section.style.display = "none";
+            }
+        });
+
+        // ✅ LIVE FEED BUTTON
+        document.getElementById("liveFeedBtn").addEventListener("click", function () {
+            let section = document.getElementById("liveFeedSection");
+
+            if (section.style.display === "none") {
+                section.style.display = "block";
+                loadLiveFeed();
+            } else {
+                section.style.display = "none";
+            }
+        });
+
+        // LOAD LIVE DATA
+        function loadLiveFeed() {
+            fetch('/live-feed')
+                .then(res => res.json())
+                .then(data => {
+                    let list = document.getElementById("liveFeedList");
+                    list.innerHTML = "";
+
+                    data.forEach(item => {
+                        let li = document.createElement("li");
+                        li.innerText =
+                            item.country + " → " + item.attack + " (" + item.level + ")";
+                        list.appendChild(li);
+                    });
+                });
+        }
+
+    </script>
+
+</body>
+</html>
